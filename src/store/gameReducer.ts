@@ -14,7 +14,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'FINISH_PROLOGUE': {
       const next: GameState = {
         ...state, appScreen: 'playing', currentZone: 'zone_9_archway', weather: 'rain', isSpiritVision: false,
-        pendingSpawn: { x: -2.0, z: 1.5 }, toast: '已抵达 ⑨ 入镇牌坊：沿右侧青石道步行可进入 ① 主要大街，按 [Q] 可切换灵视。',
+        pendingSpawn: { x: 0, z: 30 }, toast: '已抵达 ⑨ 入镇牌坊：按 W 沿青石大道直行至 ① 主要大街，按 [Q] 可切换灵视。',
       };
       return { ...next, lastSavedAt: persistRunSnapshot(next) };
     }

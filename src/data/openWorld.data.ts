@@ -166,16 +166,16 @@ export interface DevTeleportPoint {
 }
 
 export const DEV_TELEPORT_POINTS: DevTeleportPoint[] = [
-  { id: 'tp_archway', label: '⑨ 入镇牌坊', zoneId: 'zone_9_archway', worldPos: { x: -46, z: 36 } },
-  { id: 'tp_street', label: '① 主要大街', zoneId: 'zone_1_street', worldPos: { x: -4, z: 8.5 } },
-  { id: 'tp_alley', label: '① 阴暗小巷', zoneId: 'zone_1_street', worldPos: { x: 3.1, z: 4.6 } },
-  { id: 'tp_lin', label: '⑤ 林家老宅', zoneId: 'zone_5_lin_house', worldPos: { x: -22, z: 30.5 } },
-  { id: 'tp_paper', label: '⑥ 纸扎铺', zoneId: 'zone_6_paper_shop', worldPos: { x: 16, z: 29.5 } },
-  { id: 'tp_school', label: '③ 古镇学校', zoneId: 'zone_3_school', worldPos: { x: -34, z: -4 } },
-  { id: 'tp_mystery', label: '④ 神秘老宅(开门)', zoneId: 'zone_4_mystery_house', worldPos: { x: -35, z: -29 }, unlockIronGate: true },
-  { id: 'tp_pier', label: '⑦ 码头渡口', zoneId: 'zone_7_pier', worldPos: { x: 36, z: 29.5 } },
-  { id: 'tp_grave', label: '⑧ 荒山乱葬岗', zoneId: 'zone_8_graveyard', worldPos: { x: 47, z: 6 } },
-  { id: 'tp_temple_court', label: '② 古寺内院', zoneId: 'zone_2_temple', worldPos: { x: 24, z: -26 } },
-  { id: 'tp_temple_back', label: '② 古寺后院', zoneId: 'zone_2_temple', worldPos: { x: 30, z: -31 } },
+  { id: 'tp_archway', label: '⑨ 入镇牌坊', zoneId: 'zone_9_archway', worldPos: { x: 0, z: 30 } },
+  { id: 'tp_street', label: '① 主要大街', zoneId: 'zone_1_street', worldPos: { x: 0, z: 0 } },
+  { id: 'tp_alley', label: '① 阴暗小巷', zoneId: 'zone_1_street', worldPos: { x: 7, z: -2 } },
+  { id: 'tp_lin', label: '⑤ 林家老宅', zoneId: 'zone_5_lin_house', worldPos: { x: 24, z: 18 } },
+  { id: 'tp_paper', label: '⑥ 纸扎铺', zoneId: 'zone_6_paper_shop', worldPos: { x: 24, z: 9 } },
+  { id: 'tp_school', label: '③ 古镇学校', zoneId: 'zone_3_school', worldPos: { x: -19, z: 0 } },
+  { id: 'tp_mystery', label: '④ 神秘老宅(开门)', zoneId: 'zone_4_mystery_house', worldPos: { x: -24, z: -12 }, unlockIronGate: true },
+  { id: 'tp_pier', label: '⑦ 码头渡口', zoneId: 'zone_7_pier', worldPos: { x: 24, z: 29 } },
+  { id: 'tp_grave', label: '⑧ 荒山乱葬岗', zoneId: 'zone_8_graveyard', worldPos: { x: 48, z: 0 } },
+  { id: 'tp_temple_court', label: '② 古寺内院', zoneId: 'zone_2_temple', worldPos: { x: 0, z: -35 } },
+  { id: 'tp_temple_back', label: '② 古寺后院', zoneId: 'zone_2_temple', worldPos: { x: 5, z: -41.5 } },
   { id: 'tp_mahavira', label: '② 大雄宝殿室内', zoneId: 'zone_2_mahavira_hall', worldPos: { x: 0, z: 4.8 } },
 ];

@@ -141,19 +141,10 @@ export const BronzeHud: React.FC<BronzeHudProps> = ({ nearbyHotspot, nearbyPorta
       </div>
 
       {nearbyHotspot && !state.activeOverlay && !state.dialogue && !state.ceremony && !(nearbyHotspot.kind === 'boss_altar' && state.bossPhase > 0) && (
-        <div className="fixed top-[68px] max-[980px]:top-[138px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
-          <button
-            type="button"
-            onClick={onInteract}
-            className={`px-4 py-2.5 flex flex-col items-center gap-0.5 rounded-[4px] transition-colors cursor-pointer ${gateStatus === 'SURFACE_LOCKED' ? 'bronze-panel-crimson hover:border-[#df6b5f]' : 'bronze-panel hover:border-[#e0bd82]'}`}
-          >
-            <div className="flex items-center gap-2.5 text-[13px] text-[#f4e8d2] whitespace-nowrap">
-              <span className="font-mono-num text-[11px] font-semibold px-1.5 py-0.5 border border-[#cfa76e]/70 text-[#e9c88a] bg-[#1a130e]">E</span>
-              <span className="font-semibold tracking-wide">{nearbyHotspot.label}</span>
-              <span className="text-[#8e795c]">·</span>
-              <span className="text-[12px] text-[#c7b190]">{gateHint}</span>
-            </div>
-            {catAlert && <span className="text-[11px] text-[#e08b7d] tracking-wide">黑猫脊背弓起，警惕地盯着此处动静</span>}
+        <div className="fixed bottom-[21%] left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
+          <button onClick={onInteract} disabled={nearbyHotspot.id==='west'} title={gateHint}
+            className="rounded-full border border-[#b65b43] bg-[#290d0cee] px-5 py-2 text-sm text-[#ffe5bd] tracking-wider shadow-lg whitespace-nowrap">
+            {nearbyHotspot.id!=='west' && <b className="text-[#ff977a]">[E]　</b>}{nearbyHotspot.label}
           </button>
         </div>
       )}
@@ -176,13 +167,13 @@ export const BronzeHud: React.FC<BronzeHudProps> = ({ nearbyHotspot, nearbyPorta
           <button
             type="button"
             onClick={() => openOverlay({ type: 'equipment' })}
-            className={`relative w-[54px] h-[54px] flex flex-col items-center justify-center rounded-[3px] transition-colors cursor-pointer ${lampBoostActive ? 'bg-[#332414] border border-[#f5d07a]' : 'bg-[#221912] border border-[#c7a160]/75 hover:border-[#ebd090]'}`}
+            className={`relative w-[66px] shrink-0 h-[54px] flex flex-col items-center justify-center rounded-[3px] transition-colors cursor-pointer ${lampBoostActive ? 'bg-[#332414] border border-[#f5d07a]' : 'bg-[#221912] border border-[#c7a160]/75 hover:border-[#ebd090]'}`}
             title={`当前手持：${equippedHand ? equippedHand.name : '空手'}（点击打开装备 [C]）`}
           >
             <span className="font-mono-num absolute top-0.5 left-1 text-[10px] text-[#cfa76e]">C</span>
             <span className="text-[18px] font-bold leading-none text-[#f2d085]">{equippedHand ? <ItemIcon id={equippedHand.id} size={26} /> : '手'}</span>
-            <span className="text-[9.5px] tracking-tighter text-[#e0cca8] mt-1 leading-none whitespace-nowrap w-full px-0.5 text-center">
-              {equippedHand ? (equippedHand.id === 'equip_brass_lamp' ? '老式油灯' : equippedHand.name.slice(0, 4)) : '装备'}
+            <span className="text-[11px] tracking-normal text-[#e0cca8] mt-1 leading-none whitespace-nowrap w-full px-0.5 text-center">
+              {equippedHand ? (equippedHand.id === 'equip_old_oil_lamp' ? '老式油灯' : equippedHand.name.slice(0, 4)) : '装备'}
             </span>
           </button>
 
@@ -197,7 +188,7 @@ export const BronzeHud: React.FC<BronzeHudProps> = ({ nearbyHotspot, nearbyPorta
                 key={idx}
                 type="button"
                 onClick={() => handleUseQuickSlot(idx)}
-                className={`relative w-[54px] h-[54px] flex flex-col items-center justify-center rounded-[3px] transition-colors cursor-pointer ${item && count > 0 ? 'bg-[#17110d] border border-[#8c6e46]/70 hover:border-[#e6c484]' : 'bg-[#120d0a] border border-[#4f3e2b]/45 opacity-65 hover:border-[#9e7d4e]'}`}
+                className={`relative w-[66px] shrink-0 h-[54px] flex flex-col items-center justify-center rounded-[3px] transition-colors cursor-pointer ${item && count > 0 ? 'bg-[#17110d] border border-[#8c6e46]/70 hover:border-[#e6c484]' : 'bg-[#120d0a] border border-[#4f3e2b]/45 opacity-65 hover:border-[#9e7d4e]'}`}
                 title={item ? `[${idx + 1}] ${item.name} (×${count})：${item.effectSummary}` : `快捷槽 ${idx + 1}（点击打开行囊 [I] 装入消耗品）`}
               >
                 <span className="font-mono-num absolute top-0.5 left-1 text-[10px] text-[#9e8766]">{idx + 1}</span>
@@ -219,14 +210,14 @@ export const BronzeHud: React.FC<BronzeHudProps> = ({ nearbyHotspot, nearbyPorta
         </div>
       </div>
 
-      <div className="fixed bottom-4 right-4 z-20 pointer-events-auto">
+      <div className="fixed bottom-4 right-4 max-[1250px]:bottom-[94px] max-[1250px]:right-auto max-[1250px]:left-3 z-20 pointer-events-auto">
         <div className="bronze-panel px-3 py-2 flex items-center gap-2 text-[12px] text-[#c7b394] whitespace-nowrap rounded-[4px]">
           <button
             type="button"
             disabled={state.currentZone === 'zone_2_mahavira_hall'}
             onClick={onToggleFirstPerson}
             className={`hover:text-[#fff1d4] cursor-pointer disabled:opacity-40 ${isFirstPerson ? 'text-[#f2d085] font-semibold' : ''}`}
-            title="切换第三人称长卷视角 / 第一人称手提油灯恐怖视角 [V]"
+            title="切换第三人称跟拍视角 / 第一人称手提油灯恐怖视角 [V]"
           >
             <strong className="font-mono-num text-[#e6c78c] font-semibold">V</strong> {isFirstPerson ? '第一人称' : '切视角'}
           </button>

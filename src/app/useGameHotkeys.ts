@@ -139,8 +139,8 @@ export function useGameHotkeys({
         return dispatch({
           type: 'SET_TOAST',
           message: nextFp
-            ? '【第一人称提灯视角】移动鼠标晃动油灯光束细查街角，再按 [V] 切回长卷第三人称。'
-            : '【第三人称长卷视角】与黑猫漫步灵佛雨巷。',
+            ? '【第一人称提灯视角】右键拖动或 ← → 转身，W/S 前后走，A/D 横移。'
+            : '【第三人称跟拍视角】与黑猫漫步灵佛雨巷。',
         });
       }
       if (e.code === 'KeyM' && cur.bossPhase === 0) openOverlay({ type: 'map' });

@@ -13,7 +13,7 @@ export type EncyclopediaTab = 'scenes' | 'characters' | 'warmth' | 'endings';
 export type AppScreen = 'title' | 'prologue' | 'playing' | 'ending';
 export type BossPhase = 0 | 1 | 2 | 3 | 4;
 
-export type ShopId = 'noodle' | 'apothecary' | 'sundries';
+export type ShopId = 'flower' | 'noodle' | 'apothecary' | 'sundries';
 
 export type ActiveOverlay =
   | null

@@ -2,36 +2,8 @@ import React from 'react';
 import { WORLD_ZONES } from '../../data/worldMap';
 import { TOWN_MAP_ART_URL } from '../../engine/chromaKey.utils';
 
-// Subtle antique route curves aligning directly with the illustrated town roads and stone bridges
-const BENDS: Record<string, string> = {
-  '19': 'Q 360 475',
-  '15': 'Q 538 432',
-  '16': 'Q 635 440',
-  '13': 'Q 390 385',
-  '12': 'Q 690 278',
-  '56': 'Q 595 538',
-  '59': 'Q 375 568',
-  '67': 'Q 795 572',
-  '34': 'Q 185 370',
-  '78': 'Q 1015 588',
-  '28': 'Q 1020 315',
-};
-
-function buildRoadPaths(mysteryVisible: boolean): string {
-  const paths: string[] = [];
-  for (const a of WORLD_ZONES) {
-    for (const b of WORLD_ZONES) {
-      if (!mysteryVisible && (a.hiddenUntilUnlocked || b.hiddenUntilUnlocked)) continue;
-      const pair = a.id.split('_')[1] + b.id.split('_')[1];
-      if (pair[0] >= pair[1] || !a.portals.some((p) => p.targetZone === b.id)) continue;
-      paths.push(`M${a.mapX} ${a.mapY} ${BENDS[pair] || 'L'} ${b.mapX} ${b.mapY}`);
-    }
-  }
-  return paths.join(' ');
-}
-
 export const InkMap = React.memo(function InkMap({ visible }: { visible: boolean }) {
-  const roadPath = buildRoadPaths(visible);
+  const roadPath = 'M215 585L545 360L838 185L880 144 M98 390L252 425L545 360L770 391L1120 492 M770 391L662 542L528 505L878 638'+(visible?' M214 411L138 312':'');
   return (
     <g pointerEvents="none" strokeLinejoin="round" strokeLinecap="round">
       <defs>
@@ -75,6 +47,7 @@ export const InkMap = React.memo(function InkMap({ visible }: { visible: boolean
         <path d={roadPath} stroke="#ebd095" strokeWidth="2.4" strokeDasharray="7 8" opacity="0.78" />
       </g>
 
+      <g fill="#ffe7b3" fontSize="18" stroke="#20150e" strokeWidth="4" paintOrder="stroke"><text x="732" y="376">三岔桥头</text><text x="911" y="420">鬼新娘桥</text><text x="74" y="375">西桥 · 封</text></g>
       {/* Top-left calligraphy title stamp & canal inscription */}
       <g fontFamily="KaiTi,serif" fontWeight="bold" textAnchor="middle">
         <rect x="26" y="24" width="60" height="196" rx="4" fill="#18120cf0" stroke="#b38d53" strokeWidth="1.6" />

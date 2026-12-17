@@ -14,6 +14,7 @@ export type BuildingAssetId =
   | 'shop_paper'
   | 'house_lin_gate'
   | 'house_filler_wall'
+  | 'shop_flower'
   | 'archway_gate'
   | 'school_hall'
   | 'mystery_mansion'
@@ -144,6 +145,7 @@ export const CORE_LAYER_SPECS: CoreAssetSpec[] = [
 ];
 
 export const EXTRA_BUILDING_SLOTS: Array<{ id: BuildingAssetId; label: string }> = [
+  { id: 'shop_flower', label:'幽蘭花鋪' },
   { id: 'archway_gate', label: '⑨ 入镇牌坊（自定义贴纸槽）' },
   { id: 'school_hall', label: '③ 灵佛小学教学楼（自定义贴纸槽）' },
   { id: 'mystery_mansion', label: '④ 枯藤神秘老宅（自定义贴纸槽）' },
@@ -251,7 +253,7 @@ export function removeNeonGreenScreen(
     }
 
     // 3. Subtle despill ONLY on pixels with noticeable neon green contamination (leaving dark moss/willow lush)
-    if (g > 125 && excess > 22) {
+    if (g > 85 && excess > 29 && g > maxRB * 1.45) {
       d[i + 1] = Math.min(g, maxRB + 6);
       if (mode === 'fp_lantern') {
         d[i] = Math.min(255, r + 10);
@@ -587,7 +589,7 @@ class LayerAssetManager {
   }
 
   private ingestCoreAsset(spec: CoreAssetSpec, img: HTMLImageElement, url: string, isCustom: boolean) {
-    const keyed = removeNeonGreenScreen(img, spec.mode, spec.maxWidth);
+    const keyed = removeNeonGreenScreen(img, spec.mode, 8192);
 
     if (spec.key === 'far_mountains') {
       // Trim only bottom empty space if any, keep full width for seamless mirrored scrolling
@@ -651,7 +653,7 @@ class LayerAssetManager {
   }
 
   private ingestBuildingSlot(id: string, label: string, img: HTMLImageElement, url: string, isCustom: boolean) {
-    const keyed = removeNeonGreenScreen(img, 'building', 1480);
+    const keyed = removeNeonGreenScreen(img, 'building', 8192);
     const trimmed = autoTrimCanvas(keyed, 22, 0);
     this.bundle.buildings[id] = trimmed;
     this.bundle.statuses[id] = {

@@ -72,7 +72,7 @@ export const SystemMenuModal = ({ prefs, settings }: { prefs: Record<string, boo
             </button>
           ))}
         </div>
-        <p className="text-xs leading-6 text-[#cdb18c]">WASD 移动　E 交互　F 抚猫　Q 灵视　M 舆图<br />I 背包　C 装备　B 图鉴　1–4 快捷栏　F11 全屏</p>
+        <p className="text-xs leading-6 text-[#cdb18c]">W/S 前后　A/D 横移　右键拖动或 ← → 转向　V 视角　E 交互　F 抚猫　Q 灵视　M 舆图<br />I 背包　C 装备　B 图鉴　1–4 快捷栏　F11 全屏</p>
 
         <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#8f7047]/35">
           <button type="button" onClick={() => { soundManager.playPaperRustle(); dispatch({ type: 'RETURN_TO_TITLE' }); }} className="flex-1 py-2.5 text-[13px] tracking-wider bg-[#1d1510] hover:bg-[#2a1e16] border border-[#8f7047]/65 text-[#ead8b8] rounded-[4px] cursor-pointer">

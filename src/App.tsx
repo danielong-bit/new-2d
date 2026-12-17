@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { HotspotDefinition } from './data/questsAndGates';
 import { GameProvider, useGameStore } from './store/gameStore';
-import { Parallax25DWorld } from './engine/Parallax25DWorld';
+import { TexturedCorridorWorld } from './engine/TexturedCorridorWorld';
 import type { WorldEngineHandle } from './engine/parallaxWorld.data';
 import { soundManager } from './engine/soundManager';
 import { WalkPortal } from './data/worldMap';
@@ -121,8 +121,8 @@ const GameViewport: React.FC = () => {
     dispatch({
       type: 'SET_TOAST',
       message: nextFp
-        ? '【第一人称提灯视角】移动鼠标晃动油灯光束细查街角，再按 [V] 切回长卷第三人称。'
-        : '【第三人称长卷视角】与黑猫漫步灵佛雨巷。',
+        ? '【第一人称提灯视角】右键拖动或 ← → 转身，W/S 前后走，A/D 横移。'
+        : '【第三人称跟拍视角】与黑猫漫步灵佛雨巷。',
     });
   }, [dispatch]);
 
@@ -172,7 +172,7 @@ const GameViewport: React.FC = () => {
 
   return (
     <main className="relative w-screen h-screen overflow-hidden bg-[#0e0b09]">
-      <Parallax25DWorld
+      <TexturedCorridorWorld
         snapshot={engineSnapshot}
         equippedHandId={state.equipped.hand}
         quality={prefs.high ? 'high' : 'low'}

@@ -32,6 +32,15 @@ interface ShopConfig {
 }
 
 const SHOP_CONFIGS: Record<ShopId, ShopConfig> = {
+  flower: {
+    id:'flower', title:'幽蘭花鋪 · 纸花香烛',keeper:'守铺人 · 兰姨',seal:'蘭',subtitle:'白菊寄哀，纸扎替行',
+    greetingNormal:'「这镇上送亲用红，送行用白。唯有桥上那一顶花轿，偏要扎一圈白菊。」',
+    greetingSpirit:'「花圈上的挽联透出了另一层墨迹。新娘的生辰，竟和落水那晚是同一天。」',
+    goods:[
+      {id:'mum',name:'折纸白菊',glyph:'菊',tag:'寄思',price:5,currency:'coins',effect:'心智 +12',lore:'一瓣一折，默念故人名姓。',instantFX:{sanity:12,toast:'将白菊供在檐下，心智 +12'}},
+      {id:'wax',name:'松香长烛',glyph:'烛',tag:'续火',price:8,currency:'coins',effect:'阳火 +18',lore:'以灯引烛，勿让两焰同时熄灭。',instantFX:{yang:18,toast:'借烛续灯，阳火 +18'}}
+    ]
+  },
   noodle: {
     id: 'noodle',
     title: '趙記茶面攤 · 夜行补给账册',

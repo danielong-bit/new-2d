@@ -10,15 +10,15 @@
 
 ## 操作
 
-WASD 或方向键移动，Shift 加速，靠近标记按 E 互动。F 抚猫获得提示，回复冷却 25 秒。Q 灵视，M 舆图，I 行囊，C 装备，B 图鉴，1–4 快捷栏，Esc 关闭最上层窗口或暂停，F11 全屏。F9 打开发行自检、换图和调试传送。
+户外 W/S 前后走，A/D 横移，右键拖动或 ←/→ 转身，V 切换提灯与跟拍视角，Shift 加速，靠近标记按 E 互动。F 抚猫获得提示，回复冷却 25 秒。Q 灵视，M 舆图，I 行囊，C 装备，B 图鉴，1–4 快捷栏，Esc 关闭最上层窗口或暂停，F11 全屏。F9 打开发行自检、换图和调试传送。
 
-从牌坊沿右侧青石路走向主街。也可按 M 双击主街。到夹巷墙前按 E，依照屏幕提示移动灯光。林宅的牌位与巷中残页都是进入纸扎铺的凭据。
+从牌坊直行到十字路口。直走上山，左转到学校与封锁西桥，右转到三岔桥头。过桥到乱葬岗，沿河右转依次经过纸扎铺、林宅和渡口。舆图只在 F9 开发模式下允许传送。到夹巷墙前按 E，依照屏幕提示移动灯光。林宅的牌位与巷中残页都是进入纸扎铺的凭据。
 
 百草堂可先拜访孙大夫或查看旧方笺。学校可先收录作文本，或第三幕再来。渡口需要第二幕起与老蒋对话，并读过未寄出的家书。图鉴记忆跨周目保留，当周目结局资格按本次收集计算。
 
 ## 源码和检查
 
-使用 Node.js 22.12+ 或更高兼容版本。运行 npm ci，再运行 npm run dev。npm run lint 检查 TypeScript，node --import tsx check-progress.mjs 检查可达性、门槛和存档。npm run build 构建网页，随后 node offline.cjs Lingfo.html 输出内嵌资源的独立文件。Windows 上运行 npm run electron:build 生成 build/release 下的两种程序。构建为单个 JS 文件，Vite 可能提示体积较大。
+使用 Node.js 22.12+ 或更高兼容版本。运行 npm install，再运行 npm run dev。npm run lint 检查 TypeScript，node --import tsx check-progress.mjs 检查可达性、门槛和存档。npm run build 构建网页，随后 node offline.cjs Lingfo.html 输出内嵌资源的独立文件。Windows 上运行 npm run electron:build 生成 build/release 下的两种程序。构建为单个 JS 文件，Vite 可能提示体积较大。
 
 美术替换见 ASSETS_REPLACE_GUIDE.md。主街以外仍有程序绘制的立面和手绘占位精灵。自检验证配置和实时计数，不能证明所有谜题、三条结局或长时间显存表现都已验收。
 

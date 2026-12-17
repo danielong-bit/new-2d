@@ -13,7 +13,7 @@
 - `src/main.tsx`, `src/index.css`, `src/cinema.css`, `src/assets/*`: React root mount, Tailwind/cinema styles, bundled images/sprites.
 
 ## App Shell (`src/app/` & `src/App.tsx`)
-- `src/App.tsx`: Root `<GameProvider>` + `<GameViewport>` mounting `TownEngine` & screen switches (`default App`).
+- `src/App.tsx`: Root `<GameProvider>` + `<GameViewport>` mounting `TexturedCorridorWorld` & screen switches (`default App`).
 - `src/app/app.constants.ts`: Static echoes/hints/overlay map (`ZONE_ECHOES`, `CAT_ACT_HINTS`, `loadAppPrefs`, `buildEngineSnapshot`).
 - `src/app/useGameHotkeys.ts`: Capture-phase keyboard shortcuts (`useGameHotkeys`: Esc/F9/Q/F/M/I/C/B/T/1-4).
 - `src/app/useWorldInteraction.ts`: Hotspot gate dispatch & portal traversal (`useWorldInteraction`).
@@ -32,6 +32,10 @@
 - `src/data/npcs.ts`: 7 NPCs & 3-stage progression (`CORE_NPCS`, `NPC_BY_ID`, `computeNpcStage`).
 - `src/data/warmthMemories.ts`: 10 folklore warmth memories (`WARMTH_MEMORIES`, `WARMTH_BY_ID`).
 - `src/data/assetRegistry.ts`, `artBook.ts`, `itemDrawing.ts`: Asset override registry, artbook loader & vector icon paths (`getAssetSrc`, `picture`, `ITEM_DRAWINGS`).
+
+## Outdoor walking
+- `src/engine/TexturedCorridorWorld.tsx` handles outdoor input, camera, and proximity. The hall uses the original arena.
+- `corridorLayout.ts` defines walkable roads, interactions, and map projection. `corridorTown.ts` and `corridorRiver.ts` build the scene. `corridorArt.ts` and `corridorActors.ts` manage textures and sprites.
 
 ## 3D Engine & Audio (`src/engine/`)
 - `src/engine/TownEngine.ts`: WebGL renderer, seamless open-world & Mahavira Hall switcher, input, telemetry & frame loop (`TownEngine`, `EngineSnapshot`, `EngineCallbacks`).

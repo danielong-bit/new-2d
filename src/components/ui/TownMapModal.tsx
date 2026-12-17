@@ -5,7 +5,8 @@ import { WORLD_ZONES, ZoneConfig, ZoneId } from '../../data/worldMap';
 import { isOutdoorZone } from '../../data/openWorld.data';
 import { useGameStore } from '../../store/gameStore';
 import { audioSynth } from '../../engine/audioSynth';
-import { scrollPosToMapPixel, WorldEngineHandle, ZONE_SCROLL_LAYOUTS } from '../../engine/parallaxWorld.data';
+import {pin,starts} from '../../engine/corridorLayout';
+import type { WorldEngineHandle } from '../../engine/parallaxWorld.data';
 
 const actQuestObjective = (act: number, gateOpen: boolean) =>
   act === 1 ? '【第 1 幕】前往【① 主要大街】夹道暗巷，用老式油灯斜照法线暗墙，取出《镇民许愿名册残页》。' :
@@ -22,8 +23,8 @@ export const TownMapModal: React.FC<{ engine?: WorldEngineHandle | null }> = ({ 
   const [playerPin, setPlayerPin] = useState(() => {
     const p = engine?.getPlayerPosition();
     if (!isOutdoorZone(state.currentZone)) return { mx: 908, my: 118 };
-    const fallbackX = ZONE_SCROLL_LAYOUTS[state.currentZone].defaultSpawnX;
-    return scrollPosToMapPixel(state.currentZone, p ? p.x : fallbackX);
+    const [x,z]=starts[state.currentZone];
+    return pin(p??{x,z});
   });
   const moved = useRef(false);
   const dragRef = useRef({ active: false, startX: 0, startY: 0, origX: 0, origY: 0 });
@@ -33,7 +34,7 @@ export const TownMapModal: React.FC<{ engine?: WorldEngineHandle | null }> = ({ 
       if (!engine) return;
       if (!isOutdoorZone(state.currentZone)) return setPlayerPin({ mx: 908, my: 118 });
       const p = engine.getPlayerPosition();
-      setPlayerPin(scrollPosToMapPixel(state.currentZone, p.x));
+      setPlayerPin(pin(p));
     }, 180);
     return () => window.clearInterval(id);
   }, [engine, state.currentZone]);
@@ -71,7 +72,7 @@ export const TownMapModal: React.FC<{ engine?: WorldEngineHandle | null }> = ({ 
       return dispatch({ type: 'SET_TOAST', message: '「唯以双足丈量青石雨巷，方能抵达彼处」' });
     }
     audioSynth.playChime('paper');
-    const spawn = isOutdoorZone(zone.id) ? { x: ZONE_SCROLL_LAYOUTS[zone.id].defaultSpawnX, z: 0 } : undefined;
+    const spawn = isOutdoorZone(zone.id) ? { x: starts[zone.id][0], z: starts[zone.id][1] } : undefined;
     teleportToZone(zone.id, spawn);
     dispatch({ type: 'SET_TOAST', message: `[开发者瞬移] 已抵临 ${zone.codeNumber} ${zone.name}` });
   };

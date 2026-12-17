@@ -83,6 +83,8 @@ export function useWorldInteraction({
   const handleHotspotInteract = useCallback((hotspot: HotspotDefinition) => {
     const cur = stateRef.current;
     if (cur.appScreen !== 'playing' || cur.activeOverlay || cur.dialogue || cur.ceremony) return;
+    if (hotspot.id === 'flower') return openOverlay({type:'shop',shopId:'flower'});
+    if (hotspot.id === 'west') return;
     if (handleLeisureInteract(hotspot.id, cur)) return;
 
     const status = evaluateHotspotGate(hotspot, {

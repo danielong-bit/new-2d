@@ -62,7 +62,7 @@ export const WORLD_ZONES: ZoneConfig[] = [
   {
     id: 'zone_6_paper_shop', codeNumber: '⑥', name: '纸扎铺', shortName: '纸扎铺', compass: '南 · 青雾水巷桥头',
     subtitle: '笑脸纸人 · 白灯笼 · 青雾水巷运河 · 石拱桥',
-    description: '临运河石桥而建的百年纸扎铺。门口陈列着笑意僵硬的纸人与白灯笼，水巷青雾终年不散，桥那头直通码头渡口。',
+    description: '临运河石桥而建的百年纸扎铺。门口陈列着笑意僵硬的纸人与白灯笼，水巷青雾终年不散，沿河经过林家老宅即到渡口，过鬼新娘桥则通往乱葬岗。',
     mapX: 662, mapY: 542, has3DScene: true, discoveredByDefault: true, spawn: { x: -7.5, z: 1.2 },
     connections: ['zone_5_lin_house', 'zone_1_street', 'zone_7_pier'],
     portals: [
@@ -93,7 +93,7 @@ export const WORLD_ZONES: ZoneConfig[] = [
   {
     id: 'zone_7_pier', codeNumber: '⑦', name: '码头渡口', shortName: '码头渡口', compass: '东南',
     subtitle: '青雾运河 · 木桩栈桥 · 乌篷木舟 · 旧售票亭 · 船夫老蒋',
-    description: '运河东段的木桩栈桥渡口，一叶乌篷木舟静泊水畔，昏黄售票亭旁立着披蓑的船夫老蒋。再往东便入荒山乱葬岗。',
+    description: '运河东段的木桩栈桥渡口，一叶乌篷木舟静泊水畔，昏黄售票亭旁立着披蓑的船夫老蒋。沿河折返三岔口，过石拱桥可上荒山乱葬岗。',
     mapX: 878, mapY: 638, has3DScene: true, discoveredByDefault: true, spawn: { x: -7.5, z: 1.4 },
     connections: ['zone_6_paper_shop', 'zone_8_graveyard'],
     portals: [
