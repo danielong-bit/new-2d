@@ -29,10 +29,18 @@ function Outdoor(props:ParallaxWorldProps){
   scene.background=fog.color;scene.fog=fog
   scene.add(new T.HemisphereLight(0xc2deff,0x958575,2))
   const moon=new T.DirectionalLight(0xb5defa,1.15)
-  moon.position.set(7,12,-9)
+  const sunOffset=new T.Vector3(9,21,7)
   const flame=new T.PointLight(0xffac58,9,7,1.65)
-  scene.add(moon,flame)
-  const world=town(scene),cast=actors(world.a,overlay)
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.type=T.PCFShadowMap
+  renderer.shadowMap.autoUpdate=false
+  let shadowTick=-1
+  moon.castShadow=true;moon.shadow.mapSize.set(1024,1024)
+  Object.assign(moon.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:.2,far:55})
+  moon.shadow.camera.updateProjectionMatrix()
+  moon.shadow.normalBias=.025;moon.shadow.bias=-.00035
+  scene.add(moon,moon.target,flame)
+  const world=town(scene),cast=actors(world.a,overlay,world.ground)
   const keys=new Set<string>()
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   let flashes=true
@@ -142,8 +150,17 @@ function Outdoor(props:ParallaxWorldProps){
    fog.color.set(s.isSpiritVision?0x51262b:s.weather==='rain'?0x304852:0x475962)
    fog.density=.012+.047*Math.max(0,1-dist/10)+.025*Math.max(0,1-(x+33)/12)
    world.gate.visible=!s.schoolIronGateUnlocked;world.debug.visible=debug||!!s.showColliders
+   moon.target.position.set(Math.round(x),Math.round(y),Math.round(z))
+   moon.position.copy(moon.target.position).add(sunOffset)
+   for(const material of world.a.layers.values()){
+    if(material.userData.dry)material.userData.dry.value=s.weather==='rain'?0:.53
+   }
    world.update(time,x,z)
    cast.tick(s,x,y,z,yaw,time,step,l?1:f<0?0:2,l<0,Math.min(blend,back/2),alert||pet>0,flash)
+   if(time-shadowTick>.08){
+    renderer.shadowMap.needsUpdate=true
+    shadowTick=time
+   }
    renderer.render(scene,camera)
    frames++
    if(now-stamp>1000){
@@ -162,7 +179,7 @@ function Outdoor(props:ParallaxWorldProps){
      for(const v of Object.values(o.material))if(v instanceof T.Texture)resources.add(v)
     }
    })
-   resources.forEach(o=>o.dispose());renderer.dispose();el.replaceChildren()
+   resources.forEach(o=>o.dispose());moon.shadow.dispose();renderer.dispose();el.replaceChildren()
   }
  },[props.onHandleReady,dispatch])
  return <div className="fixed inset-0 z-0" ref={root} aria-label="灵佛镇 · 提灯行街"/>

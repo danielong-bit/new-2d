@@ -1,3 +1,4 @@
+import {NpcModelSlot} from './NpcModelSlot';
 import React, { useEffect, useState } from 'react';
 import { Upload, RotateCcw, CheckCircle2, AlertCircle } from 'lucide-react';
 import {
@@ -47,6 +48,7 @@ export const DevLayersTab: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      <NpcModelSlot />
       {/* Live Summary */}
       <div className="p-2.5 bg-[#120d0a] border border-[#785e3e]/50 rounded-[3px] text-[11px] space-y-1">
         <div className="flex items-center justify-between text-[#f0d8a8] font-semibold">

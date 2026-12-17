@@ -1,3 +1,5 @@
+import {reliefKit} from './reliefBuilding'
+import {mistySteps,hangingCord} from './templeAtmosphere'
 import * as T from 'three'
 import {art} from './corridorArt'
 import {height,walkRects} from './corridorLayout'
@@ -5,6 +7,8 @@ import {river} from './corridorRiver'
 const q=Math.PI/2
 export function town(scene:T.Scene){
  const a=art(scene)
+ const {buildReliefBuilding:facade,surface}=reliefKit(a)
+ const mist=mistySteps(a)
  const {layer,box,stone,red,bronze,solid,label,sticker,glow,paint}=a
  const sky=new T.Mesh(new T.SphereGeometry(155,48,24),new T.MeshBasicMaterial({
   map:paint(c=>{
@@ -33,7 +37,7 @@ export function town(scene:T.Scene){
  const ray=new T.Raycaster();ray.ray.direction.set(0,-1,0)
  function ground(x:number,z:number){
   ray.ray.origin.set(x,15,z)
-  return ray.intersectObjects(surfaces,false)[0]?.point.y??height(x,z)
+  return surface(x,z,ray.intersectObjects(surfaces,false)[0]?.point.y??height(x,z))
  }
  for(let i=0;i<50;i++)box(0,i*.17-.01,-12.2-i*.4,8.4,.19,.405,stone)
  const sway:T.Mesh[]=[]
@@ -55,10 +59,6 @@ export function town(scene:T.Scene){
   }
   glow(x+Math.sin(r)*.22,y+.78,z+Math.cos(r)*.22,2,white?0xb7e6ea:0xff5727)
  }
- function facade(x:number,z:number,r:number,id='house_filler_wall',w=9,h=6.8,y=0){
-  box(x-.24*Math.sin(r),y+1.98,z-.24*Math.cos(r),w+.15,4.1,.42,a.wall,r)
-  sticker(id,x,y-.065,z,w+.06,h,r)
- }
  for(const side of [-1,1]){
   for(const [i,z] of [8,17,26,35].entries())facade(side*4.12,z,-side*q,i?'house_filler_wall':side<0?'shop_noodle':'shop_apothecary')
   facade(side*4.12,-7.7,-side*q,side>0?'shop_flower':'house_filler_wall')
@@ -70,8 +70,7 @@ export function town(scene:T.Scene){
   for(let j=0;j<5;j++){
    const z=-14-j*4,y=height(0,z)
    box(side*4.38,y-1,z,.57,3.35,4.1)
-   box(side*3.82,y+.52,z,.15,2.8,.15,red)
-   lamp(side*3.54,y+.45,z,0,j%2===0)
+
   }
   box(side*8.6,4,-39.5,.55,9.9,15.5)
   facade(side*8.36,-39.5,-side*q,'house_filler_wall',15,6.2,8.5)
@@ -114,8 +113,8 @@ export function town(scene:T.Scene){
  facade(23.5,33.7,Math.PI,'house_filler_wall',8)
  label('青霧渡口',24,2.6,33.5,Math.PI)
  for(const z of [24,13,3,-10]){
-  box(0,5.02,z,8.4,.035,.035,bronze)
-  lamp(-2.7,3.4,z);lamp(2.7,3.4,z,0,true)
+  const base=hangingCord(a,z)-1.63
+  lamp(-2.7,base,z);lamp(2.7,base,z,0,true)
   sway.push(sticker('willow',-2.85,2.8,z+.32,3.5,3.2))
  }
  for(const x of [-28,-13,10,19]){lamp(x,2.65,2,q);lamp(x,2.8,-2,q,true)}
@@ -137,6 +136,7 @@ export function town(scene:T.Scene){
  a.finish()
  const disconnect=a.connect()
  return {a,debug,gate,ground,update(t:number,x:number,z:number){
+  mist(t)
   mountains.position.set(x,22,z);sky.position.set(x,0,z)
   sway.forEach((p,i)=>p.rotation.z=.043*Math.sin(t*1.5+i))
   pools.forEach((p,i)=>{(p.material as T.MeshBasicMaterial).opacity=.48+.085*Math.sin(t*3+i)})

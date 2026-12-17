@@ -3,10 +3,17 @@ const read=f=>fs.readFileSync('dist/assets/'+f);
 const list=fs.readdirSync('dist/assets');
 let js=read(list.find(f=>f.endsWith('.js'))).toString();
 const embeds={};
-js=js.replace(/new URL\([`"']([\w.-]+\.(png|jpg))[`"'],import.meta.url\).href/g,(_,file,ext)=>{
+js=js.replace(/new URL\([`"']([\w.-]+\.(png|jpg|webp))[`"'],import.meta.url\).href/g,(_,file,ext)=>{
   embeds[file]='data:image/'+(ext==='jpg'?'jpeg':'png')+';base64,'+read(file).toString('base64');
   return 'globalThis.lingfoArt['+JSON.stringify(file)+']'
 });
+for(const file of fs.readdirSync('dist/assets/layers',{recursive:true})){
+  if(!/\.(png|jpg|webp)$/i.test(file))continue;
+  const path='layers/'+file.replaceAll('\\','/');
+  const data=read(path);
+  const mime=data[0]===255?'jpeg':data[0]===137?'png':'webp';
+  embeds['./assets/'+path]='data:image/'+mime+';base64,'+data.toString('base64');
+}
 if(Object.keys(embeds).length<10)throw Error('Image bundling failed');
 let html=fs.readFileSync('dist/index.html','utf8').replace(/<script type="module"[^>]*><\/script>/,'').replace(/<link rel="stylesheet"[^>]*>/,()=>'<style>'+read(list.find(f=>f.endsWith('.css')))+'</style>');
 html=html.replace('</body>',()=>'<script type="module">globalThis.lingfoArt='+JSON.stringify(embeds)+';\n'+js.replace(/<\/script/gi,'<\\/script')+'\n</script></body>');

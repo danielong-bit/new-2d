@@ -1,3 +1,4 @@
+export {generateNormalAndRoughnessMaps} from './facadeMaps';
 export type CoreLayerKey =
   | 'far_mountains'
   | 'fg_lanterns'
@@ -286,8 +287,9 @@ export function removeNeonGreenScreen(
       const maxRB = r > b ? r : b;
       const excess = g - maxRB;
 
+      if (mode === 'fg' && excess > 0) d[idx+1] = maxRB;
       if (g > 110 && excess > 16) {
-        d[idx + 1] = Math.min(g, maxRB + 4);
+        d[idx + 1] = Math.min(g, maxRB + (mode === "fg" ? 0 : 4));
         if (mode === 'fp_lantern') {
           d[idx] = Math.min(255, r + 14);
           d[idx + 1] = Math.min(255, d[idx + 1] + 5);
@@ -471,6 +473,10 @@ export function splitFgLanternsStrip(
   return result;
 }
 
+export function localLayerUrl(path:string){
+  return (globalThis as {lingfoArt?:Record<string,string>}).lingfoArt?.[path] ?? path;
+}
+
 function loadImageWithCandidates(urls: string[]): Promise<{ img: HTMLImageElement; url: string }> {
   return new Promise((resolve, reject) => {
     let idx = 0;
@@ -481,7 +487,7 @@ function loadImageWithCandidates(urls: string[]): Promise<{ img: HTMLImageElemen
       img.crossOrigin = 'anonymous';
       img.onload = () => resolve({ img, url });
       img.onerror = tryNext;
-      img.src = url;
+      img.src = localLayerUrl(url);
     };
     tryNext();
   });

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
-import {getFoliageTexture,createCrossPlaneFoliageGeometry} from '../scenes/foliageTextures.utils'
+
 import {height} from './corridorLayout'
 import type {Art} from './corridorArt'
 
@@ -80,12 +80,7 @@ export function river(scene:T.Scene,a:Art,lamp:(x:number,y:number,z:number,r:num
   branch(7,77)
  })
  for(let j=0;j<10;j++)sprite(tree,57.9,3,-8+j*1.8,6,6)
- const pine=new T.MeshBasicMaterial({map:getFoliageTexture('pine'),alphaTest:.42,side:T.DoubleSide})
  for(const s of [-1,1]){
-  for(let j=0;j<7;j++){
-   const z=-13-j*3,p=new T.Mesh(createCrossPlaneFoliageGeometry(5,9),pine)
-   p.position.set(s*5,height(0,z),z);scene.add(p)
-  }
   for(let j=0;j<8;j++){
    const x=44+j*1.91
    sprite(tree,x,3,s*7,7,6)

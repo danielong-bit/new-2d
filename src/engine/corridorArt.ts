@@ -1,3 +1,5 @@
+import {localLayerUrl,generateNormalAndRoughnessMaps} from './layerAssetLoader'
+import {facadeMaterial} from './facadeMaps'
 import * as T from 'three'
 import {autoTrimCanvas,removeNeonGreenScreen,layerAssetManager} from './layerAssetLoader'
 import {drawBrickWall,drawFlagstone} from './proceduralTextures.surfaces'
@@ -34,16 +36,19 @@ export function art(scene:T.Scene){
   solid(new T.BoxGeometry(w,h,d),m,x,y,z,rot)
  }
  function finish(){
-  for(const [m,gs] of batches)scene.add(new T.Mesh(mergeGeometries(gs),m))
+  for(const [m,gs] of batches){
+   const mesh=new T.Mesh(mergeGeometries(gs),m)
+   mesh.receiveShadow=true;mesh.castShadow=m.userData.caster===true;scene.add(mesh)
+  }
   batches.clear()
  }
- const layers=new Map<string,T.MeshBasicMaterial>()
+ const layers=new Map<string,T.MeshBasicMaterial|T.MeshStandardMaterial>()
  function layer(id:string){
-  if(!layers.has(id))layers.set(id,new T.MeshBasicMaterial({alphaTest:.5,side:T.DoubleSide,visible:false}))
+  if(!layers.has(id))layers.set(id,/^(shop_|house_|temple_)/.test(id)?facadeMaterial():new T.MeshBasicMaterial({alphaTest:.5,side:T.DoubleSide,visible:false}))
   return layers.get(id)!
  }
  function plane(m:T.Material,x:number,y:number,z:number,w:number,h:number,r=0){
-  const p=new T.Mesh(new T.PlaneGeometry(w,h),m);p.position.set(x,y+h/2,z);p.rotation.y=r;scene.add(p);return p
+  const p=new T.Mesh(new T.PlaneGeometry(w,h),m);p.position.set(x,y+h/2,z);p.rotation.y=r;p.receiveShadow=m instanceof T.MeshStandardMaterial;scene.add(p);return p
  }
  function sticker(id:string,x:number,y:number,z:number,w:number,h:number,r=0){
   return plane(layer(id),x,y,z,w,h,r)
@@ -74,18 +79,27 @@ export function art(scene:T.Scene){
   bride.map?.dispose();bride.map=tex(autoTrimCanvas(removeNeonGreenScreen(img,'building',8192),18,0).canvas)
   bride.needsUpdate=true
  }
- img.src='./assets/layers/props/bridge_ghost_bride.png'
+ img.src=localLayerUrl('./assets/layers/props/bridge_ghost_bride.png')
  function connect(){
+  let live=true
   const off=layerAssetManager.subscribe(b=>{
-   const all={...b.buildings,...b.fgPieces,sky:b.farMountains,hand:b.fpHandLantern}
+   const all={...b.buildings,...b.fgPieces,sky:b.farMountains}
    for(const [k,v] of Object.entries(all)){
     const m=layers.get(k)
     if(!m||!v||m.map?.image===v.canvas)continue
     m.map?.dispose();m.map=tex(v.canvas);m.visible=true;m.needsUpdate=true
+    if(m instanceof T.MeshStandardMaterial){
+     m.normalMap?.dispose();m.roughnessMap?.dispose()
+     m.normalMap=m.roughnessMap=null
+     generateNormalAndRoughnessMaps(v.canvas).then(maps=>{
+      if(!live||m.map?.image!==v.canvas)return
+      Object.assign(m,maps);m.needsUpdate=true
+     }).catch(error=>console.warn('立面材质派生失败',k,error))
+    }
    }
   })
-  return ()=>{off();img.onload=null}
+  return ()=>{live=false;off();img.onload=null}
  }
- return {box,solid,stone,wall,red,bronze,plane,layer,sticker,sprite,glow,halo,label,paint,finish,connect}
+ return {scene,layers,box,solid,stone,wall,red,bronze,plane,layer,sticker,sprite,glow,halo,label,paint,finish,connect}
 }
 export type Art=ReturnType<typeof art>

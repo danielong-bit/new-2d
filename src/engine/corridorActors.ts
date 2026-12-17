@@ -1,7 +1,8 @@
+import {placeNPC} from './npcModels'
 import * as T from 'three'
 import {picture} from '../data/artBook'
 import {NPC_BY_ID,computeNpcStage} from '../data/npcs'
-import {createBlackCatSprites,createThreeStateNpcSprites} from './pixelSprites'
+import {createBlackCatSprites} from './pixelSprites'
 import {loadNormalizedLinSheet,type NormalizedSpriteSheet} from './SpriteSheetNormalizer'
 import {LIN_WALK_SHEET_URL} from './chromaKey.utils'
 import {spots,height,walkable} from './corridorLayout'
@@ -9,7 +10,7 @@ import type {EngineSnapshot} from './townEngine.constants'
 import type {Art} from './corridorArt'
 import {layerAssetManager} from './layerAssetLoader'
 
-export function actors(a:Art,overlay:HTMLCanvasElement){
+export function actors(a:Art,overlay:HTMLCanvasElement,ground:(x:number,z:number)=>number){
  const ctx=overlay.getContext('2d')!
  const cat=createBlackCatSprites()
  const pet=a.sprite(cat.right[0],0,0,0,.67,.67)
@@ -19,11 +20,12 @@ export function actors(a:Art,overlay:HTMLCanvasElement){
  const load=(url='')=>loadNormalizedLinSheet(url||picture('sprites/lin_walk',LIN_WALK_SHEET_URL),s=>sheet=s)
  let cancel=load()
  const npcs=spots.filter(h=>h.npcId).map(h=>{
-  const profile=NPC_BY_ID[h.npcId!],frames=createThreeStateNpcSprites(profile.spriteArchetype)
-  const body=a.sprite(frames.stage0,h.x,height(h.x,h.z),h.z,1.12,1.7)
-  body.center.y=0
-  return {frames,profile,body}
+  const profile=NPC_BY_ID[h.npcId!]
+  return {profile,model:placeNPC(a.scene,profile,h.x,ground(h.x,h.z),h.z)}
  })
+ let previous:HTMLCanvasElement|undefined
+ const filtered=document.createElement('canvas')
+ const filter=filtered.getContext('2d')!
  const motes=spots.filter(h=>!h.npcId&&h.id!=='west').map(h=>({
   h,s:a.glow(h.x,height(h.x,h.z)+1,h.z,h.warmthMemoryId ? .54:.27,h.warmthMemoryId?0xffda87:0xff7542,.92)
  }))
@@ -44,11 +46,8 @@ export function actors(a:Art,overlay:HTMLCanvasElement){
    pet.material.map=alert?cat.alertRight:left?cat.left[frame]:cat.right[frame]
    let cx=x-.69*Math.cos(yaw),cz=z-.69*Math.sin(yaw)
    if(!walkable(cx,cz,s.schoolIronGateUnlocked)){cx=2*x-cx;cz=2*z-cz}
-   pet.position.set(cx,height(cx,cz),cz)
-   for(const {body,profile,frames} of npcs){
-    const stage=computeNpcStage(profile,s)
-    body.material.map=stage===2?frames.stage2:stage===1?frames.stage1:frames.stage0
-   }
+   pet.position.set(cx,ground(cx,cz),cz)
+   for(const {profile,model} of npcs)model.update(x,z,t,computeNpcStage(profile,s))
    for(const {h,s:m} of motes){
     m.visible=!h.warmthMemoryId||!s.collectedWarmthIds?.includes(h.warmthMemoryId)
     m.position.y=height(h.x,h.z)+1+.08*Math.sin(t*2+h.x)
@@ -69,16 +68,30 @@ export function actors(a:Art,overlay:HTMLCanvasElement){
    }
    const image=layerAssetManager.getBundle().fpHandLantern?.canvas
    if(image&&blend<1){
+    if(previous!==image){
+     previous=image;filtered.width=image.width;filtered.height=image.height
+     filter.filter='brightness(0.84) contrast(1.08)'
+     filter.drawImage(image,0,0);filter.filter='none'
+     filter.globalCompositeOperation='source-atop'
+     filter.fillStyle='rgba(17,46,57,.17)';filter.fillRect(0,0,image.width,image.height)
+     const warm=filter.createRadialGradient(image.width*.32,image.height*.2,0,image.width*.32,image.height*.2,.28*image.height)
+     warm.addColorStop(0,'#ffa35352');warm.addColorStop(1,'#ffa35300')
+     filter.fillStyle=warm;filter.fillRect(0,0,image.width,image.height)
+    }
     const size=Math.min(h*.44,w*.37),width=size*image.width/image.height
     const u=w-width*.94+Math.sin(step)*7,v=h-size*.94+Math.sin(2*step)*5
-    ctx.globalAlpha=1-blend;ctx.drawImage(image,u,v,width,size)
+    ctx.globalAlpha=1-blend;ctx.drawImage(filtered,u,v,width,size)
     const fx=u+.19*width,fy=v+.68*size
     const g=ctx.createRadialGradient(fx,fy,0,fx,fy,size*.52)
     g.addColorStop(0,'#ffe497');g.addColorStop(.23,'#ffaa4055');g.addColorStop(1,'#ff842000')
-    ctx.globalAlpha*=(.87+.1*Math.sin(t*8))*flash
-    ctx.fillStyle=g;ctx.fillRect(fx-size,fy-size,size*2,size*2);ctx.globalAlpha=1
+    ctx.globalAlpha*=(.68+.073*Math.sin(t*6.4))*flash
+    ctx.fillStyle=g;ctx.fillRect(fx-size,fy-size,size*2,size*2)
+    const tx=u+.32*width,ty=v+.21*size
+    const spill=ctx.createRadialGradient(tx,ty,0,tx,ty,size*.19)
+    spill.addColorStop(0,'#ffc27749');spill.addColorStop(1,'#ffa85100')
+    ctx.fillStyle=spill;ctx.fillRect(u,v,width,size);ctx.globalAlpha=1
    }
   },
-  dispose(){cancel();cat.dispose();npcs.forEach(n=>n.frames.dispose())}
+  dispose(){cancel();cat.dispose();npcs.forEach(n=>n.model.dispose())}
  }
 }
